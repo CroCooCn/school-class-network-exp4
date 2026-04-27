@@ -1,0 +1,19 @@
+<section class="history-panel mt-4">
+  <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
+    <h2 class="h5 mb-0">最近 5 次转换</h2>
+    <span class="badge text-bg-light">{{ history | length }}/5</span>
+  </div>
+
+  {% if history %}
+    <div class="list-group">
+      {% for item in history %}
+        <div class="list-group-item d-flex flex-column flex-md-row justify-content-between gap-2">
+          <span>{{ item.input }} °{{ item.from_unit.value }} · {{ item.from_name }}</span>
+          <strong>{{ item.output }} {{ item.to_unit.value }} · {{ item.to_name }}</strong>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-secondary mb-0">暂无记录，提交一次转换后会显示在这里。</p>
+  {% endif %}
+</section>

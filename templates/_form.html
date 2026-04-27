@@ -1,0 +1,40 @@
+<form action="/convert" method="post" class="converter-form">
+  <div class="row g-3 align-items-end">
+    <div class="col-12 col-lg-4">
+      <label for="value" class="form-label">温度值</label>
+      <input
+        id="value"
+        name="value"
+        type="number"
+        step="any"
+        required
+        class="form-control form-control-lg"
+        placeholder="例如 36.6"
+        value="{{ form.value }}"
+      >
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+      <label for="from_unit" class="form-label">从</label>
+      <select id="from_unit" name="from_unit" class="form-select form-select-lg">
+        {% for unit in units %}
+          <option value="{{ unit.value }}" {% if form.from_unit == unit %}selected{% endif %}>
+            {{ unit_names[unit] }} ({{ unit.value }})
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+      <label for="to_unit" class="form-label">转换为</label>
+      <select id="to_unit" name="to_unit" class="form-select form-select-lg">
+        {% for unit in units %}
+          <option value="{{ unit.value }}" {% if form.to_unit == unit %}selected{% endif %}>
+            {{ unit_names[unit] }} ({{ unit.value }})
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-12 col-lg-2 d-grid">
+      <button type="submit" class="btn btn-primary btn-lg">转换</button>
+    </div>
+  </div>
+</form>

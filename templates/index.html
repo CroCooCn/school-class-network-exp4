@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="page-shell">
+    <div class="mb-4">
+      <p class="text-uppercase text-primary fw-semibold small mb-2">Temperature Converter</p>
+      <h1 class="display-6 fw-bold mb-2">温度单位转换工具</h1>
+      <p class="lead text-secondary mb-0">支持摄氏度、华氏度和开尔文之间的快速转换。</p>
+    </div>
+
+    <div class="tool-panel">
+      {% include "_form.html" %}
+    </div>
+
+    {% include "_history.html" %}
+  </section>
+{% endblock %}

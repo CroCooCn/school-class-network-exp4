@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section class="page-shell">
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
+      <div>
+        <p class="text-uppercase text-primary fw-semibold small mb-2">Result</p>
+        <h1 class="display-6 fw-bold mb-0">转换结果</h1>
+      </div>
+      <a href="/" class="btn btn-outline-secondary align-self-md-end">返回表单</a>
+    </div>
+
+    {% if error %}
+      <div class="alert alert-danger" role="alert">{{ error }}</div>
+    {% else %}
+      <div class="result-panel mb-4">
+        <div class="text-secondary mb-2">
+          {{ result.input }} °{{ result.from_unit.value }} · {{ result.from_name }}
+        </div>
+        <div class="result-value">{{ result.output }} {{ result.to_unit.value }}</div>
+        <div class="text-secondary">{{ result.to_name }}</div>
+      </div>
+    {% endif %}
+
+    <div class="tool-panel">
+      {% include "_form.html" %}
+    </div>
+
+    {% include "_history.html" %}
+  </section>
+{% endblock %}
